@@ -10,16 +10,16 @@
 
 <div align="left">
   <a href="https://github.com/LucasBCarvalho">
-    <img height="150em" src="https://github-readme-stats-sigma-five.vercel.app/api?username=LucasBCarvalho&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&cache_seconds=86400"/>
-    <img height="150em" src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=LucasBCarvalho&layout=compact&langs_count=7&theme=tokyonight&cache_seconds=86400"/>
+    <img height="150em" src="https://github-readme-stats.vercel.app/api?username=LucasBCarvalho&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&cache_seconds=86400"/>
+    <img height="150em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=LucasBCarvalho&layout=compact&langs_count=7&theme=tokyonight&cache_seconds=86400"/>
   </a>
 </div>
 
 <h3>📌 <b>Sobre Mim</b></h3>
 
 ---
-- 🎓 **Formado em Ciências da Computação** pela Universidade Jorge Amado (UNIJORGE).  
-- 💻 Experiência com Desenvolvimento Web utilizando PHP e MySQL, além de modelagem e gestão de Banco de Dados, com foco em soluções escaláveis e manutenção de sistemas. 
+- 🎓 **Formado em Ciências da Computação** pela Universidade Jorge Amado (UNIJORGE).
+- 💻 Experiência com Desenvolvimento Web utilizando PHP e MySQL, além de modelagem e gestão de Banco de Dados, com foco em soluções escaláveis e manutenção de sistemas.
 - 🎓 **Finalista (TOP 300 entre 80 mil)** no **Bootcamp Santander + Ada Tech**.
 - 🌟 Embaixador DIO Campus Expert, atuando na disseminação de conhecimento e incentivo à comunidade de tecnologia.
 - 🚀 Buscando sempre evoluir em **Arquitetura de Software, DevOps e Inteligência Artificial**.
@@ -56,7 +56,3 @@
     <img src="https://img.shields.io/badge/-GitHub-%23181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
   </a>
 </div>
-
-
-
-
