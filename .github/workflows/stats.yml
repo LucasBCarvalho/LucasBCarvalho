@@ -1,0 +1,61 @@
+name: Atualiza cards de estatísticas
+
+# Gera os SVGs das estatísticas dentro do próprio repositório, em vez de
+# depender de uma instância pública do github-readme-stats na Vercel
+# (essas instâncias são pausadas/desativadas com frequência).
+on:
+  schedule:
+    - cron: "0 6 * * *" # todo dia às 03:00 (horário de Brasília)
+  workflow_dispatch: # permite rodar manualmente pela aba Actions
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/stats.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    env:
+      # Use o secret PROFILE_STATS_TOKEN (PAT com read:user e repo) para contar
+      # repositórios privados; sem ele, usa o token padrão (só dados públicos).
+      STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+
+      # fail_on_error: se a API do GitHub falhar (rate limit etc.), o passo falha
+      # em vez de gravar um card de erro, e o SVG anterior continua no README.
+      - name: Gera card de estatísticas
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true
+          path: profile/stats.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Gera card de linguagens
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=7&theme=tokyonight
+          path: profile/top-langs.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Faz commit dos cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza cards de estatísticas"
+          git push
